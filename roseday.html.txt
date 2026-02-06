@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ff6a88,#ff99ac);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Button */
+button{
+    padding:18px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4b6e;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Message */
+#message{
+    display:none;
+    font-size:30px;
+    animation: fade 2s forwards;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(0.6);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Falling roses */
+.rose{
+    position:absolute;
+    font-size:28px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="startSurprise()">Tap for your Rose 🌹</button>
+
+<div id="message">
+    🌹 Happy Rose Day My Love 🌹 <br><br>
+    You are the most beautiful flower in my life ❤️<br>
+    I promise to stay with you forever 💕
+</div>
+
+<!-- Romantic background music -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+<script>
+function startSurprise(){
+    document.querySelector("button").style.display="none";
+    document.getElementById("message").style.display="block";
+    document.getElementById("music").play();
+
+    // Create falling roses
+    setInterval(()=>{
+        let rose=document.createElement("div");
+        rose.innerHTML="🌹";
+        rose.className="rose";
+        rose.style.left=Math.random()*100+"vw";
+        rose.style.fontSize=(20+Math.random()*30)+"px";
+        document.body.appendChild(rose);
+
+        setTimeout(()=>rose.remove(),6000);
+    },250);
+}
+</script>
+
+</body>
+</html>
